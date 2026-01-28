@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 const axios = require('axios');
 const { McpServer } = require('@modelcontextprotocol/sdk/server/mcp.js');
 const { StdioServerTransport } = require('@modelcontextprotocol/sdk/server/stdio.js');
@@ -120,7 +121,8 @@ server.tool(
           type: "text", 
           text: code === '0x' ? 
             `No code found at address ${args.address} (this may be a regular wallet address, not a contract)` : 
-            `Contract code at ${args.address}:\n${code}`
+            `Contract code at ${args.address}:
+${code}`
         }]
       };
     } catch (error) {
@@ -149,7 +151,9 @@ server.tool(
       return {
         content: [{ 
           type: "text", 
-          text: `Current Gas Price:\n${gasPriceWei} Wei\n${gasPriceGwei.toFixed(2)} Gwei` 
+          text: `Current Gas Price:
+${gasPriceWei} Wei
+${gasPriceGwei.toFixed(2)} Gwei` 
         }]
       };
     } catch (error) {
@@ -181,7 +185,9 @@ server.tool(
       return {
         content: [{ 
           type: "text", 
-          text: `Balance for ${args.address}:\n${balanceWei} Wei\n${balanceEth.toFixed(6)} ETH` 
+          text: `Balance for ${args.address}:
+${balanceWei} Wei
+${balanceEth.toFixed(6)} ETH` 
         }]
       };
     } catch (error) {
